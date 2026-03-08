@@ -15,7 +15,8 @@ async def analyze_text(highlighted_text: HighlightedText):
     # Send the text to the Ollama model
     payload = {
         "model": "qwen2.5-coder:7b",
-        "prompt": text
+        "prompt": text,
+        "stream": False
     }
     response = requests.post("http://127.0.0.1:11434/api/generate", json=payload)
     ai_response = response.json()
@@ -26,6 +27,9 @@ async def analyze_text(highlighted_text: HighlightedText):
     
     # Add model field to the response
     ai_response["model"] = "qwen2.5-coder:7b"
+    
+    # Return the response text as the explanation field
+    ai_response["explanation"] = ai_response.pop("text")
     
     return ai_response
 
