@@ -24,6 +24,9 @@ async def analyze_text(highlighted_text: HighlightedText):
     evidence_score = 85  # Example score, can be dynamically calculated based on the response
     ai_response["evidence_score"] = evidence_score
     
+    # Add model field to the response
+    ai_response["model"] = "qwen2.5-coder:7b"
+    
     return ai_response
 
 if __name__ == '__main__':
