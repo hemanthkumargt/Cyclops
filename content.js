@@ -7,7 +7,14 @@ document.addEventListener('mouseup', function() {
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === "showSidebar") {
+    // Check if the sidebar already exists
+    const existingSidebar = document.querySelector('.cyclops-sidebar');
+    if (existingSidebar) {
+      return;
+    }
+
     const sidebar = document.createElement('div');
+    sidebar.className = 'cyclops-sidebar';
     sidebar.style.position = 'fixed';
     sidebar.style.top = '0';
     sidebar.style.right = '0';
@@ -19,6 +26,19 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     sidebar.style.flexDirection = 'column';
     sidebar.style.alignItems = 'center';
     sidebar.style.justifyContent = 'center';
+    sidebar.style.zIndex = '999999';
+    sidebar.style.padding = '20px';
+    sidebar.style.fontFamily = 'JetBrains Mono, monospace';
+
+    const closeButton = document.createElement('div');
+    closeButton.textContent = 'X';
+    closeButton.style.position = 'absolute';
+    closeButton.style.top = '10px';
+    closeButton.style.right = '10px';
+    closeButton.style.cursor = 'pointer';
+    closeButton.addEventListener('click', () => {
+      sidebar.remove();
+    });
 
     const logo = document.createElement('div');
     logo.textContent = '◉ CYCLOPS';
@@ -56,6 +76,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     modelName.textContent = 'Model: GPT-4';
     modelName.style.fontSize = '14px';
 
+    sidebar.appendChild(closeButton);
     sidebar.appendChild(logo);
     sidebar.appendChild(textBox);
     sidebar.appendChild(explanation);
