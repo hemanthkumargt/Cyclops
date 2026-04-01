@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Cyclops",
+  "version": "2.0",
+  "description": "AI reading assistant — highlight, chat, and learn faster with any AI model",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus"
+  ],
+  "commands": {
+    "open-cyclops": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+E",
+        "mac": "Command+Shift+E"
+      },
+      "description": "Analyze selected text with Cyclops"
+    }
+  },
+  "host_permissions": [
+    "http://localhost/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}
