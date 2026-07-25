@@ -1,31 +1,16 @@
 # Python
 __pycache__/
 *.py[cod]
-*.pyo
-.env
-venv/
-.venv/
+*.pyc
 *.egg-info/
 
-# Node
-node_modules/
-dist/
-.cache/
+# Environments
+.env
+.venv/
+venv/
+env/
 
-# OS
+# Tooling
+.pytest_cache/
+.mypy_cache/
 .DS_Store
-Thumbs.db
-desktop.ini
-
-# IDE
-.vscode/
-.idea/
-*.swp
-
-# Sensitive
-*.key
-*.pem
-secrets.json
-
-# AI tooling artifacts — never commit
-.aider*

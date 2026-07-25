@@ -1,0 +1,75 @@
+#cyclops-toolbar {
+  position: fixed;
+  top: 100px;
+  right: 30px;
+  width: 320px;
+  background: rgba(20, 20, 30, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e8e8f0;
+  display: none;
+}
+
+#cyclops-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  cursor: move;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+#cyclops-close {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#cyclops-body {
+  padding: 12px 14px;
+}
+
+#cyclops-response {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  color: #d0d0dc;
+}
+
+#cyclops-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+#cyclops-send {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  background: #4f7cff;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#cyclops-send:hover {
+  background: #3d68f0;
+}
