@@ -1,0 +1,16 @@
+# Extra dependencies for Code-Fix Mode (codefix/). Install alongside the base
+# requirements.txt:  pip install -r requirements.txt -r requirements-codefix.txt
+#
+# NOTE: mcp 1.30 requires pydantic >= 2.11, which is newer than the base
+# requirements' pin (2.9.2). The bump is backward-compatible with the existing
+# BaseModels and is reflected in requirements.txt. Use Python 3.11-3.13; the
+# agentic stack has no 3.14 wheels yet.
+
+mcp<2                       # official MCP Python SDK (FastMCP server + stdio client)
+langgraph>=0.2,<0.4         # state machine / conditional retry edge
+langchain-core>=0.3,<0.4    # message + model interfaces used by the agents
+langchain-mcp-adapters>=0.1 # exposes MCP tools to LangChain/LangGraph nodes
+
+# dev / test
+pytest>=8
+pytest-asyncio>=0.23
