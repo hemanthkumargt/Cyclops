@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Cyclops — Real-Time AI Browser Assistant",
+  "version": "1.0.0",
+  "description": "Understands the page you're on and answers questions about it in real time.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://localhost:8001/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "action": {
+    "default_title": "Cyclops"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

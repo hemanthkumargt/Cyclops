@@ -1,0 +1,223 @@
+#cyclops-toolbar {
+  position: fixed;
+  top: 100px;
+  right: 30px;
+  width: 320px;
+  background: rgba(20, 20, 30, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e8e8f0;
+  display: none;
+}
+
+#cyclops-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  cursor: move;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+#cyclops-close {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#cyclops-body {
+  padding: 12px 14px;
+}
+
+#cyclops-response {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  color: #d0d0dc;
+}
+
+#cyclops-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+#cyclops-send {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  background: #4f7cff;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#cyclops-send:hover {
+  background: #3d68f0;
+}
+
+/* ---- Code-Fix Mode additions ---- */
+
+#cyclops-modes {
+  display: flex;
+  gap: 4px;
+}
+
+.cyclops-mode {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #b8b8c8;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cyclops-mode.active {
+  background: #4f7cff;
+  border-color: #4f7cff;
+  color: #fff;
+}
+
+#cyclops-codefix {
+  padding: 12px 14px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.cyclops-label {
+  display: block;
+  font-size: 11px;
+  color: #9a9ab0;
+  margin: 6px 0 3px;
+}
+
+.cyclops-area {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 12px;
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  resize: vertical;
+}
+
+input.cyclops-area {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.cyclops-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cyclops-select {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 12px;
+}
+
+#cf-fix {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  background: #4f7cff;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#cf-fix:hover { background: #3d68f0; }
+#cf-fix:disabled { background: #3a3a4a; cursor: default; }
+
+.cyclops-progress {
+  font-size: 12px;
+  color: #8fb4ff;
+  margin: 10px 0 0;
+  min-height: 16px;
+}
+
+.cyclops-result { margin-top: 10px; }
+
+.cf-verdict {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 9px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.cf-pass { background: rgba(46, 160, 100, 0.18); color: #6ee6a5; border: 1px solid rgba(46, 160, 100, 0.4); }
+.cf-review { background: rgba(230, 160, 40, 0.16); color: #ffcf7a; border: 1px solid rgba(230, 160, 40, 0.4); }
+
+.cf-section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #8a8aa0;
+  margin: 12px 0 4px;
+}
+
+.cf-code-block, .cf-diff {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.45;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 0;
+}
+
+.cf-diff .cf-add { color: #6ee6a5; display: block; }
+.cf-diff .cf-del { color: #ff8b8b; display: block; }
+.cf-diff .cf-eq  { color: #9a9ab0; display: block; }
+
+.cf-text {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #d0d0dc;
+}
+
+.cf-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  color: #9a9ab0;
+}
+
+.cf-stats b { color: #e8e8f0; }
